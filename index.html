@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر شخصی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8fc;color:#172b43;font-family:Tahoma,Arial,sans-serif}
+.page{display:none;min-height:100vh}.page.active{display:block}
+header{background:white;text-align:center;padding:24px 12px;border-bottom:1px solid #dce8f3}
+.logo{font-size:32px;font-weight:bold;color:#1675cf}
+.subtitle{font-size:12px;color:#71869b;margin-top:9px}
+.container{max-width:850px;margin:auto;padding:22px 15px}
+.intro,.gallery-title{text-align:center;padding:20px 0}
+.intro h1,.gallery-title h1{color:#176bb6}
+.intro p,.gallery-title p{font-size:13px;color:#71869b;line-height:2}
+.samples,.gallery-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sample,.gallery-item,.order-box,.rules-box,.builder-box{background:white;border:1px solid #dce7f1;border-radius:13px;overflow:hidden;box-shadow:0 4px 15px #1c568010}
+.sample img{width:100%;height:260px;object-fit:cover}
+.sample-info{text-align:center;padding:15px}
+.sample-info h2{font-size:15px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:9px;padding:12px 18px;background:#1976d2;color:white;font-weight:bold}
+.sample button{width:100%}
+.green-btn{background:#15966c}
+.order-section{text-align:center;padding:45px 10px}
+.order-section h2{color:#168b65}
+.order-section p,.hint{color:#71869b;font-size:12px;line-height:2}
+.gallery-item img{display:block;width:100%;height:auto}
+.gallery-item p{font-size:13px;padding:13px;margin:0}
+.gallery-footer{text-align:center;padding:25px 10px}
+.back-btn{background:#e8f1fa;color:#176bb6;border:1px solid #c9dced}
+.order-box,.rules-box,.builder-box{max-width:700px;margin:25px auto;padding:22px}
+.order-box h1,.rules-box h1,.builder-box h1{text-align:center;color:#1675cf}
+.order-box p{font-size:14px;line-height:2;color:#526b80}
+.rules-link{color:#168b65;text-decoration:underline;cursor:pointer;font-weight:bold}
+.accept{display:flex;gap:10px;margin:25px 0;font-size:13px;line-height:2}
+.accept input{width:19px;height:19px;accent-color:#15966c}
+#buildBtn{width:100%;display:none;background:#15966c}
+.rules-box li{font-size:13px;line-height:2.3;margin-bottom:12px;color:#435c72}
+.builder-box h2{font-size:16px;color:#176bb6;margin:25px 0 12px}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid #dce7f1;border-radius:10px;padding:13px;margin:10px 0;cursor:pointer;font-size:13px;line-height:2}
+.choice:has(input:checked){border-color:#15966c;background:#f1fbf7}
+.choice input{margin-top:5px;accent-color:#15966c}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;border-radius:9px;font:13px Tahoma}
+input[type=file]{width:100%;padding:12px;border:1px dashed #9eb5c9;border-radius:9px}
+.notice{background:#fff8e8;color:#805d14;padding:12px;border-radius:9px;font-size:12px;line-height:2}
+.error{color:#bd3030;font-size:12px;line-height:2}
+.success{color:#168b65;font-size:12px;line-height:2}
+.price-card{display:none;background:#f1f8ff;border:1px solid #d4e7f8;border-radius:11px;padding:16px;margin-top:22px;line-height:2}
+.price-card h3{color:#176bb6;margin-top:0}
+.price-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid #dce8f3}
+.price-total{font-weight:bold;color:#168b65;font-size:17px;margin-top:12px}
+@media(max-width:520px){.samples,.gallery-list{grid-template-columns:1fr}.sample img{height:220px}.logo{font-size:29px}.builder-box,.rules-box,.order-box{padding:16px}}
+</style>
+</head>
+<body>
+
+<section id="home" class="page active">
+<header><div class="logo">دفتر شخصی</div><div class="subtitle">طراحی و سفارش دفترهای شخصی‌سازی‌شده</div></header>
+<main class="container">
+<div class="intro"><h1>دفترهای شخصی‌سازی‌شده</h1><p>نمونه‌هایی از دفترهای طراحی‌شده را مشاهده کنید و دفتر اختصاصی خودتان را سفارش دهید.</p></div>
+<div class="samples">
+<div class="sample"><img src="mohammad.jpg" alt="دفتر محمد موسوی"><div class="sample-info"><h2>دفتر محمد موسوی</h2><button onclick="openGallery()">مشاهده نمونه‌کارها</button></div></div>
+</div>
+<div class="order-section"><h2>دفتر اختصاصی خودت را بساز!</h2><p>طرح دلخواهت را انتخاب کن و برای ساخت دفتر شخصی‌سازی‌شده اقدام کن.</p><button class="green-btn" onclick="showPage('order')">سفارش ساخت دفتر</button></div>
+</main>
+</section>
+
+<section id="gallery" class="page">
+<header><div class="logo">دفتر شخصی</div><div class="subtitle">تمام دفترهای ساخته‌شده</div></header>
+<main class="container">
+<div class="gallery-title"><h1>گالری تمام نمونه‌کارها</h1><p>در این قسمت تمام دفترهای طراحی و ساخته‌شده نمایش داده می‌شوند.</p></div>
+<div id="galleryList" class="gallery-list"></div>
+<div class="gallery-footer"><button class="back-btn" onclick="showPage('home')">بازگشت به صفحه اصلی</button></div>
+</main>
+</section>
+
+<section id="order" class="page">
+<header><div class="logo">دفتر شخصی</div><div class="subtitle">ثبت سفارش ساخت دفتر</div></header>
+<div class="container"><div class="order-box">
+<h1>قوانین سفارش</h1>
+<p>برای ساخت دفتر شخصی خودتان باید قوانین سایت را بپذیرید.</p>
+<p>برای مطالعه قوانین کامل <span class="rules-link" onclick="showPage('rules')">اینجا کلیک کنید</span>.</p>
+<label class="accept"><input type="checkbox" id="agree" onchange="toggleBuild()"><span>تمام قوانین را مطالعه کرده‌ام و آن‌ها را می‌پذیرم.</span></label>
+<button id="buildBtn" onclick="showPage('builder')">ساخت دفتر</button>
+</div><div class="gallery-footer"><button class="back-btn" onclick="showPage('home')">بازگشت به صفحه اصلی</button></div></div>
+</section>
+
+<section id="rules" class="page">
+<header><div class="logo">قوانین سایت</div></header>
+<div class="container"><div class="rules-box">
+<h1>قوانین سفارش دفتر</h1>
+<ol>
+<li>ارسال تصاویر برهنگی یا دارای خشونت برای طراحی دفتر ممنوع است. در صورت ارسال چنین طرحی، سفارش پذیرفته نمی‌شود.</li>
+<li>عبارت MADE BY SHAYAN در طرح دفتر درج خواهد شد؛ چه طرح را خودتان آماده کرده باشید و چه طراحی آن را به ما سپرده باشید.</li>
+<li>تا زمانی که هزینه سفارش پرداخت نشود، سفارش وارد مرحله چاپ نخواهد شد.</li>
+<li>پیش از پرداخت، مشخصات طرح، تعداد صفحات، قیمت و زمان تقریبی آماده‌سازی به شما اعلام می‌شود.</li>
+<li>پس از تأیید نهایی طرح و شروع چاپ، امکان تغییر طرح یا لغو سفارش وجود ندارد؛ مگر با توافق طرفین.</li>
+<li>در صورت ناتوانی ما در انجام سفارش، مبلغ پرداخت‌شده به مشتری بازگردانده خواهد شد.</li>
+<li>مسئولیت داشتن اجازه استفاده از تصاویر و طرح‌های ارسالی بر عهده سفارش‌دهنده است.</li>
+<li>اگر گزینه «طرح با توضیحات من» را انتخاب کنید، باید توضیحات کافی و روشن ارائه دهید؛ اگر توضیحاتتان کم باشد، ممکن است نتوانیم خواسته شما را دقیق بسازیم.</li>
+<li>در صورت انتخاب «طرح خودم»، فقط تصویر روی جلد را ارسال کنید. تصویر باید دقیقاً نسبت ۲ به ۳ داشته باشد و عبارت MADE BY SHAYAN نیز روی طرح قرار می‌گیرد.</li>
+</ol>
+</div><div class="gallery-footer"><button onclick="showPage('order')">بازگشت به سفارش</button></div></div>
+</section>
+
+<section id="builder" class="page">
+<header><div class="logo">ساخت دفتر</div><div class="subtitle">جزئیات طرح و سفارش خود را انتخاب کنید</div></header>
+<div class="container"><div class="builder-box">
+<h1>سفارش دفتر شخصی</h1>
+
+<h2>۱. طرح جلد را چطور می‌خواهید؟</h2>
+<label class="choice"><input type="radio" name="design" value="own" onchange="updateDesign()"><span><b>طرح خودم</b><br>عکس آماده روی جلد را ارسال می‌کنم. عبارت MADE BY SHAYAN روی طرحتان قرار می‌گیرد.</span></label>
+<label class="choice"><input type="radio" name="design" value="ours" onchange="updateDesign()"><span><b>طرح با توضیح من</b><br>ایده و جزئیات طرح را توضیح می‌دهم تا طراحی آن انجام شود.</span></label>
+
+<div id="ownDesign" class="field" style="display:none">
+<label for="coverImage">تصویر روی جلد (فقط یک عکس با نسبت دقیق ۲:۳)</label>
+<p class="hint">فقط عکس روی جلد را بفرستید؛ عکس پشت جلد لازم نیست. عبارت MADE BY SHAYAN روی طرح شما اضافه می‌شود. نمونه نسبت درست: ۱۰۰۰×۱۵۰۰ پیکسل.</p>
+<input id="coverImage" type="file" accept="image/*" onchange="checkImageRatio()">
+<div id="imageStatus" aria-live="polite"></div>
+</div>
+
+<div id="ourDesign" class="field" style="display:none">
+<label for="designDescription">توضیحات طرح شما (اجباری)</label>
+<textarea id="designDescription" placeholder="رنگ‌ها، نوشته‌ها، تصویرها و جزئیات موردنظرتان را با دقت توضیح دهید..."></textarea>
+<p class="hint">هرچه توضیحات دقیق‌تر و کامل‌تر باشد، نتیجه به خواسته شما نزدیک‌تر می‌شود.</p>
+</div>
+
+<h2>۲. دفتر موردنظر</h2>
+<label class="choice"><input type="radio" name="notebook" value="own" onchange="calculatePrice()"><span>۱. دفتر خودم رو جلد کن</span></label>
+<label class="choice"><input type="radio" name="notebook" value="50" onchange="calculatePrice()"><span>۲. دفتر ۵۰ برگ آماده بخر و جلدش کن</span></label>
+<label class="choice"><input type="radio" name="notebook" value="80" onchange="calculatePrice()"><span>۳. دفتر ۸۰ برگ آماده بخر و جلدش کن</span></label>
+<label class="choice"><input type="radio" name="notebook" value="100" onchange="calculatePrice()"><span>۴. دفتر ۱۰۰ برگ آماده بخر و جلدش کن</span></label>
+<p class="hint">اندازه دفتر نزدیک به B5 است؛ کاغذ A4 برش می‌خورد و اندازه نهایی نه A4 کامل است و نه A5. برای هر دو سمت جلد، طرح چاپی در نظر گرفته می‌شود.</p>
+
+<h2>۳. نوع جلد</h2>
+<label class="choice"><input type="radio" name="cover" value="glossy" onchange="calculatePrice()"><span>۱. گلاسه معمولی (دوام زیادی ندارد)</span></label>
+<label class="choice"><input type="radio" name="cover" value="pressed" onchange="calculatePrice()"><span>۲. گلاسه پرس‌شده (دوام خوبی دارد)</span></label>
+
+<div id="priceCard" class="price-card" aria-live="polite">
+<h3>برآورد هزینه سفارش</h3>
+<div id="priceBreakdown"></div>
+<div class="price-total" id="totalPrice"></div>
+<p class="hint">این مبلغ جمع هزینه‌های اضافه طبق انتخاب‌های شماست؛ قیمت پایه دفتر یا هزینه ارسال، در صورت وجود، جداگانه محاسبه می‌شود.</p>
+</div>
+<div class="gallery-footer"><button class="green-btn" onclick="validateOrder()">پرداخت نهایی</button></div>
+<div id="formStatus" aria-live="polite"></div>
+<div class="gallery-footer"><button class="back-btn" onclick="showPage('order')">بازگشت به قوانین سفارش</button></div>
+</div></div>
+</section>
+
+
+<section id="payment" class="page">
+<header><div class="logo">پیش‌نمایش سفارش</div><div class="subtitle">جزئیات انتخاب‌های شما پیش از پرداخت</div></header>
+<div class="container">
+  <div class="builder-box">
+    <h1>پیش‌نمایش دفتر</h1>
+    <div id="orderSummary" style="line-height:2;font-size:14px;color:#435c72"></div>
+    <div class="notice" style="background:#fff4c2;color:#765500;margin-top:18px">
+      <b>توجه:</b> اگر عکس انتخابی شما دارای برهنگی یا محتوای +۱۸ باشد، سفارش توسط ادمین تأیید نمی‌شود. لطفاً قبل از تأیید نهایی سفارش هیچ مبلغی واریز نکنید.
+    </div>
+    <div class="notice" style="margin-top:12px">
+      <b>توجه درباره تحویل:</b> فعلاً سفارش حضوری فقط با هماهنگی قبلی در شیراز انجام می‌شود. پیش از هر پرداخت، امکان تحویل را با ادمین هماهنگ کنید.
+    </div>
+    <div style="margin-top:20px;padding:16px;border:1px solid #dce7f1;border-radius:10px">
+      <h2 style="margin-top:0">ارتباط با ادمین پس از تأیید سفارش و پرداخت</h2>
+      <p style="font-size:13px;line-height:2">برای ارسال رسید و پیگیری سفارش، در روبیکا پیام بدهید:</p>
+      <a href="https://web.rubika.ir/#c=u0HCS4P0ce581d1f9b2b648d262cd519" target="_blank" rel="noopener noreferrer"
+         style="display:inline-block;color:#087cbd;font-weight:bold;font-size:17px;text-decoration:underline;direction:ltr">
+        @shayan__DEV
+      </a>
+      <p class="hint">این پیوند با آیدی روبیکا باز می‌شود؛ اگر به‌جای گفت‌وگو صفحه نمایه باز شد، داخل روبیکا گزینه «ارسال پیام» را بزنید.</p>
+    </div>
+    <p class="hint" style="margin-top:16px">اطلاعات پرداخت فقط پس از بررسی و تأیید سفارش و با هماهنگی اعلام می‌شود. این صفحه به‌تنهایی پرداخت آنلاین انجام نمی‌دهد.</p>
+    <div class="gallery-footer"><button class="back-btn" onclick="showPage('builder')">بازگشت و ویرایش انتخاب‌ها</button></div>
+  </div>
+</div>
+</section>
+
+<script>
+const notebooks=[
+{name:'دفتر محمد موسوی',image:'mohammad.jpg'},
+{name:'دفتر امیرعلی حکیم‌پور',image:'amirali.jpg'}
+];
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function openGallery(){
+const list=document.getElementById('galleryList');list.innerHTML='';
+notebooks.forEach(book=>{
+const card=document.createElement('div');card.className='gallery-item';
+const img=document.createElement('img');img.src=book.image;img.alt=book.name;
+const title=document.createElement('p');title.textContent=book.name;
+card.append(img,title);list.appendChild(card);
+});
+showPage('gallery');
+}
+function toggleBuild(){
+document.getElementById('buildBtn').style.display=document.getElementById('agree').checked?'block':'none';
+}
+function updateDesign(){
+const design=document.querySelector('input[name="design"]:checked')?.value;
+document.getElementById('ownDesign').style.display=design==='own'?'block':'none';
+document.getElementById('ourDesign').style.display=design==='ours'?'block':'none';
+document.getElementById('imageStatus').textContent='';
+document.getElementById('coverImage').value='';
+calculatePrice();
+}
+function checkImageRatio(){
+const input=document.getElementById('coverImage');
+const status=document.getElementById('imageStatus');
+status.className='';status.textContent='';
+if(!input.files||!input.files[0])return;
+const file=input.files[0];
+if(!file.type.startsWith('image/')){status.className='error';status.textContent='لطفاً یک فایل تصویری انتخاب کنید.';return;}
+const url=URL.createObjectURL(file),img=new Image();
+img.onload=()=>{
+URL.revokeObjectURL(url);
+if(img.naturalWidth*3===img.naturalHeight*2){
+status.className='success';status.textContent='تصویر با نسبت ۲:۳ تأیید شد.';
+}else{
+status.className='error';status.textContent='تصویر شما نسبت ۲:۳ ندارد؛ لطفاً تصویر ۲ در ۳ بدهید! (مثلاً ۱۰۰۰×۱۵۰۰ پیکسل)';
+}
+};
+img.onerror=()=>{URL.revokeObjectURL(url);status.className='error';status.textContent='خواندن تصویر ممکن نشد؛ لطفاً عکس دیگری انتخاب کنید.';};
+img.src=url;
+}
+function calculatePrice(){
+const design=document.querySelector('input[name="design"]:checked')?.value;
+const notebook=document.querySelector('input[name="notebook"]:checked')?.value;
+const cover=document.querySelector('input[name="cover"]:checked')?.value;
+if(!design||!notebook||!cover){document.getElementById('priceCard').style.display='none';return;}
+const designCost=design==='own'?20000:50000;
+const notebookCosts={own:0,'50':200000,'80':250000,'100':300000};
+const coverCosts={glossy:150000,pressed:250000};
+const lines=[['هزینه طرح',designCost],['هزینه دفتر',notebookCosts[notebook]],['هزینه نوع جلد',coverCosts[cover]]];
+const total=lines.reduce((sum,item)=>sum+item[1],0);
+document.getElementById('priceBreakdown').innerHTML=lines.map(item=>
+`<div class="price-line"><span>${item[0]}</span><b>${item[1].toLocaleString('fa-IR')} تومان</b></div>`
+).join('');
+document.getElementById('totalPrice').textContent='جمع هزینه‌های اضافه: '+total.toLocaleString('fa-IR')+' تومان';
+document.getElementById('priceCard').style.display='block';
+}
+function validateOrder(){
+const design=document.querySelector('input[name="design"]:checked')?.value;
+const notebook=document.querySelector('input[name="notebook"]:checked')?.value;
+const cover=document.querySelector('input[name="cover"]:checked')?.value;
+const status=document.getElementById('formStatus');
+status.className='error';
+if(!design){status.textContent='لطفاً نوع طرح را انتخاب کنید.';return;}
+if(design==='own'){
+ const file=document.getElementById('coverImage').files[0];
+ if(!file){status.textContent='لطفاً عکس روی جلد را بارگذاری کنید.';return;}
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{
+  URL.revokeObjectURL(url);
+  if(img.naturalWidth*3!==img.naturalHeight*2){status.textContent='تصویر ۲ در ۳ بدهید! عکس انتخابی نسبت ۲:۳ ندارد.';return;}
+  continueValidation();
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);status.textContent='فایل تصویر قابل خواندن نیست.';};
+ img.src=url;
+ return;
+}
+if(!document.getElementById('designDescription').value.trim()){
+ status.textContent='لطفاً توضیحات طرح را بنویسید.';return;
+}
+continueValidation();
+
+function continueValidation(){
+ if(!notebook){status.textContent='لطفاً نوع دفتر را انتخاب کنید.';return;}
+ if(!cover){status.textContent='لطفاً نوع جلد را انتخاب کنید.';return;}
+
+ const designCost=design==='own'?20000:50000;
+ const notebookCosts={own:0,'50':200000,'80':250000,'100':300000};
+ const notebookNames={own:'دفتر خودم رو جلد کن','50':'دفتر آماده ۵۰ برگ','80':'دفتر آماده ۸۰ برگ','100':'دفتر آماده ۱۰۰ برگ'};
+ const coverCosts={glossy:150000,pressed:250000};
+ const coverNames={glossy:'گلاسه معمولی',pressed:'گلاسه پرس‌شده'};
+ const designName=design==='own'?'طرح خودم':'طرح با توضیح من';
+ const total=designCost+notebookCosts[notebook]+coverCosts[cover];
+ const description=design==='ours'?document.getElementById('designDescription').value.trim():'تصویر روی جلد توسط مشتری بارگذاری شده است.';
+ const summary=document.getElementById('orderSummary');
+ summary.innerHTML=
+  '<p><b>نوع طرح:</b> '+escapeSummary(designName)+'</p>'+
+  '<p><b>توضیحات طرح:</b> '+escapeSummary(description)+'</p>'+
+  '<p><b>نوع دفتر:</b> '+escapeSummary(notebookNames[notebook])+'</p>'+
+  '<p><b>نوع جلد:</b> '+escapeSummary(coverNames[cover])+'</p>'+
+  '<hr style="border:0;border-top:1px solid #dce7f1">'+
+  '<p>هزینه طرح: <b>'+designCost.toLocaleString('fa-IR')+' تومان</b></p>'+
+  '<p>هزینه دفتر: <b>'+notebookCosts[notebook].toLocaleString('fa-IR')+' تومان</b></p>'+
+  '<p>هزینه جلد: <b>'+coverCosts[cover].toLocaleString('fa-IR')+' تومان</b></p>'+
+  '<p style="font-size:18px;color:#168b65"><b>جمع هزینه‌های اضافه: '+total.toLocaleString('fa-IR')+' تومان</b></p>'+
+  '<p class="hint">قیمت پایه دفتر یا هزینه ارسال، در صورت وجود، جداگانه محاسبه می‌شود.</p>';
+ status.className='success';
+ status.textContent='پیش‌نمایش سفارش آماده شد.';
+ showPage('payment');
+}
+}
+
+function escapeSummary(value){
+return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+</script>
+</body>
+  </html>
