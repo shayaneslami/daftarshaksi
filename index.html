@@ -55,8 +55,6 @@ textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;borde
 .price-card h3{color:#176bb6;margin-top:0}
 .price-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid #dce8f3}
 .price-total{font-weight:bold;color:#168b65;font-size:17px;margin-top:12px}
-#coverPreview{display:none;width:180px;max-width:100%;margin:12px auto;border-radius:10px;border:1px solid #dce7f1}
-.file-input{width:100%;padding:12px;background:#f7fbff;border:1px dashed #9bbbd5;border-radius:9px;font:13px Tahoma}
 @media(max-width:520px){
 .samples,.gallery-list{grid-template-columns:1fr}
 .sample img{height:220px}
@@ -147,7 +145,7 @@ textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;borde
 <li>در صورت ناتوانی ما در انجام سفارش، مبلغ پرداخت‌شده به مشتری بازگردانده خواهد شد.</li>
 <li>مسئولیت داشتن اجازه استفاده از تصاویر و طرح‌های ارسالی بر عهده سفارش‌دهنده است.</li>
 <li>اگر گزینه «طرح با توضیحات من» را انتخاب کنید، باید توضیحات کافی و روشن ارائه دهید.</li>
-<li>در صورت انتخاب «طرح خودم»، تصویر روی جلد را در همین سایت بارگذاری کنید. تصویر باید دقیقاً نسبت ۲ به ۳ داشته باشد و عبارت MADE BY SHAYAN نیز روی طرح قرار می‌گیرد.</li>
+<li>در صورت انتخاب «طرح خودم»، تصویر جلد را پس از ثبت سفارش از طریق راه ارتباطی ثبت‌شده برای مدیر ارسال کنید. عبارت MADE BY SHAYAN نیز روی طرح قرار می‌گیرد.</li>
 </ol>
 </div>
 <div class="gallery-footer">
@@ -168,7 +166,7 @@ textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;borde
 <h2>۱. طرح جلد را چطور می‌خواهید؟</h2>
 <label class="choice">
 <input type="radio" name="design" value="own" onchange="updateDesign()">
-<span><b>طرح خودم</b><br>عکس جلد را در همین سایت ارسال می‌کنم. عبارت MADE BY SHAYAN روی طرحتان قرار می‌گیرد.</span>
+<span><b>طرح خودم</b><br>طرح جلد را آماده کرده‌ام و پس از ثبت سفارش برای مدیر می‌فرستم.</span>
 </label>
 <label class="choice">
 <input type="radio" name="design" value="ours" onchange="updateDesign()">
@@ -181,22 +179,14 @@ textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;borde
 <p class="hint">هرچه توضیحات دقیق‌تر و کامل‌تر باشد، نتیجه به خواسته شما نزدیک‌تر می‌شود.</p>
 </div>
 
-<div id="photoSection" class="field" style="display:none">
-<label for="coverImage">۲. تصویر جلد یا تصویر مرجع طرح</label>
-<p class="notice">عکس انتخابی همراه مشخصات سفارش مستقیماً برای مدیر در تلگرام و بله ارسال می‌شود. عکس در گالری عمومی سایت قرار نمی‌گیرد. فرمت مجاز JPG، PNG یا WebP و حداکثر حجم ۵ مگابایت است.</p>
-<input class="file-input" id="coverImage" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewCover()">
-<img id="coverPreview" alt="پیش‌نمایش عکس انتخابی">
-<div id="photoInfo" class="hint"></div>
-</div>
-
-<h2>۳. دفتر موردنظر</h2>
+<h2>۲. دفتر موردنظر</h2>
 <label class="choice"><input type="radio" name="notebook" value="own" onchange="calculatePrice()"><span>۱. دفتر خودم رو جلد کن</span></label>
 <label class="choice"><input type="radio" name="notebook" value="50" onchange="calculatePrice()"><span>۲. دفتر ۵۰ برگ آماده بخر و جلدش کن</span></label>
 <label class="choice"><input type="radio" name="notebook" value="80" onchange="calculatePrice()"><span>۳. دفتر ۸۰ برگ آماده بخر و جلدش کن</span></label>
 <label class="choice"><input type="radio" name="notebook" value="100" onchange="calculatePrice()"><span>۴. دفتر ۱۰۰ برگ آماده بخر و جلدش کن</span></label>
 <p class="hint">اندازه دفتر نزدیک به B5 است؛ کاغذ A4 برش می‌خورد و اندازه نهایی نه A4 کامل است و نه A5. برای هر دو سمت جلد، طرح چاپی در نظر گرفته می‌شود.</p>
 
-<h2>۴. نوع جلد</h2>
+<h2>۳. نوع جلد</h2>
 <label class="choice"><input type="radio" name="cover" value="glossy" onchange="calculatePrice()"><span>۱. گلاسه معمولی (دوام زیادی ندارد)</span></label>
 <label class="choice"><input type="radio" name="cover" value="pressed" onchange="calculatePrice()"><span>۲. گلاسه پرس‌شده (دوام خوبی دارد)</span></label>
 
@@ -227,11 +217,10 @@ textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;borde
 <div class="builder-box">
 <h1>پیش‌نمایش دفتر</h1>
 <div id="orderSummary" style="line-height:2;font-size:14px;color:#435c72"></div>
-<img id="paymentPhotoPreview" alt="عکس انتخابی سفارش" style="display:none;max-width:220px;width:100%;display:block;margin:15px auto;border-radius:10px">
 
 <div class="notice" style="background:#fff4c2;color:#765500;margin-top:18px">
 <b>توجه:</b>
-اگر عکس انتخابی شما دارای برهنگی یا محتوای +۱۸ باشد، سفارش توسط ادمین تأیید نمی‌شود. لطفاً قبل از تأیید نهایی سفارش هیچ مبلغی واریز نکنید.
+اگر طرح شما با قوانین سایت مغایرت داشته باشد، سفارش توسط مدیر پذیرفته نمی‌شود. پیش از تأیید نهایی سفارش هیچ مبلغی واریز نکنید.
 </div>
 
 <div class="notice" style="margin-top:12px">
@@ -256,7 +245,7 @@ textarea{width:100%;min-height:120px;padding:12px;border:1px solid #cbd9e6;borde
 <label for="customerContact">راه ارتباطی (شماره یا شناسه پیام‌رسان)</label>
 <input id="customerContact" type="text" maxlength="150" autocomplete="off" required style="width:100%;padding:12px;border:1px solid #cbd9e6;border-radius:9px;font:14px Tahoma">
 </div>
-<div class="notice">عکس انتخابی و مشخصات سفارش با هم در یک پیام تصویری برای مدیر در تلگرام و بله ارسال می‌شوند. عکس در گالری عمومی سایت ذخیره نمی‌شود.</div>
+<div class="notice">مشخصات سفارش بدون عکس برای مدیر در تلگرام و بله ارسال می‌شود. مدیر برای هماهنگی و دریافت طرح با شما از طریق راه ارتباطی ثبت‌شده تماس می‌گیرد.</div>
 
 <div class="gallery-footer">
 <button class="green-btn" id="submitOrderBtn" onclick="submitOrder()">تأیید نهایی و ارسال سفارش</button>
@@ -309,26 +298,7 @@ document.getElementById('agree').checked?'block':'none';
 function updateDesign(){
 const design=document.querySelector('input[name="design"]:checked')?.value;
 document.getElementById('ourDesign').style.display=design==='ours'?'block':'none';
-document.getElementById('photoSection').style.display=design?'block':'none';
 calculatePrice();
-}
-
-function previewCover(){
-const file=document.getElementById('coverImage').files[0];
-const preview=document.getElementById('coverPreview');
-const info=document.getElementById('photoInfo');
-if(!file){preview.style.display='none';info.textContent='';return;}
-if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){
-document.getElementById('coverImage').value='';
-preview.style.display='none';
-info.className='error';
-info.textContent='فقط JPG، PNG یا WebP تا حجم ۵ مگابایت مجاز است.';
-return;
-}
-preview.src=URL.createObjectURL(file);
-preview.style.display='block';
-info.className='success';
-info.textContent='عکس انتخاب شد: '+file.name+' ('+(file.size/1024/1024).toFixed(2)+' مگابایت)';
 }
 
 function calculatePrice(){
@@ -368,11 +338,7 @@ if(!cover){status.textContent='لطفاً نوع جلد را انتخاب کنی
 if(design==='ours'&&!document.getElementById('designDescription').value.trim()){
 status.textContent='لطفاً توضیحات طرح را بنویسید.';return;
 }
-const file=document.getElementById('coverImage').files[0];
-if(!file){status.textContent='لطفاً عکس جلد یا تصویر مرجع طرح را انتخاب کنید.';return;}
-if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){
-status.textContent='فرمت یا حجم عکس مجاز نیست.';return;
-}
+
 const dc=design==='own'?20000:50000;
 const nc={own:0,'50':200000,'80':250000,'100':300000};
 const nn={own:'دفتر خودم رو جلد کن','50':'دفتر آماده ۵۰ برگ','80':'دفتر آماده ۸۰ برگ','100':'دفتر آماده ۱۰۰ برگ'};
@@ -381,74 +347,96 @@ const cn={glossy:'گلاسه معمولی',pressed:'گلاسه پرس‌شده'}
 const total=dc+nc[notebook]+cc[cover];
 const dn=design==='own'?'طرح خودم':'طرح با توضیح من';
 const desc=design==='ours'?document.getElementById('designDescription').value.trim():'طرح آماده مشتری';
+
 document.getElementById('orderSummary').innerHTML=
 '<p><b>نوع طرح:</b> '+escapeSummary(dn)+'</p>'+
 '<p><b>توضیحات طرح:</b> '+escapeSummary(desc)+'</p>'+
 '<p><b>نوع دفتر:</b> '+escapeSummary(nn[notebook])+'</p>'+
 '<p><b>نوع جلد:</b> '+escapeSummary(cn[cover])+'</p>'+
-'<p><b>عکس:</b> '+escapeSummary(file.name)+'</p>'+
 '<hr style="border:0;border-top:1px solid #dce7f1">'+
 '<p>هزینه طرح: <b>'+dc.toLocaleString('fa-IR')+' تومان</b></p>'+
 '<p>هزینه دفتر: <b>'+nc[notebook].toLocaleString('fa-IR')+' تومان</b></p>'+
 '<p>هزینه جلد: <b>'+cc[cover].toLocaleString('fa-IR')+' تومان</b></p>'+
 '<p style="font-size:18px;color:#168b65"><b>جمع هزینه‌های اضافه: '+total.toLocaleString('fa-IR')+' تومان</b></p>'+
 '<p class="hint">قیمت پایه دفتر یا هزینه ارسال، در صورت وجود، جداگانه محاسبه می‌شود.</p>';
-const preview=document.getElementById('paymentPhotoPreview');
-preview.src=URL.createObjectURL(file);
-preview.style.display='block';
+
 document.getElementById('submitStatus').textContent='';
 const btn=document.getElementById('submitOrderBtn');
-btn.disabled=false;btn.textContent='تأیید نهایی و ارسال سفارش';
-status.className='success';status.textContent='پیش‌نمایش سفارش آماده شد.';
+btn.disabled=false;
+btn.textContent='تأیید نهایی و ارسال سفارش';
+status.className='success';
+status.textContent='پیش‌نمایش سفارش آماده شد.';
 showPage('payment');
 }
 
 async function submitOrder(){
 const status=document.getElementById('submitStatus');
 const button=document.getElementById('submitOrderBtn');
-status.className='error';status.textContent='';
+status.className='error';
+status.textContent='';
+
 const name=document.getElementById('customerName').value.trim();
 const contact=document.getElementById('customerContact').value.trim();
 const design=document.querySelector('input[name="design"]:checked')?.value;
 const notebook=document.querySelector('input[name="notebook"]:checked')?.value;
 const cover=document.querySelector('input[name="cover"]:checked')?.value;
 const description=design==='ours'?document.getElementById('designDescription').value.trim():'';
-const photo=document.getElementById('coverImage').files[0];
 
-if(!name||!contact){status.textContent='نام و راه ارتباطی را وارد کنید.';return;}
-if(!design||!notebook||!cover||!photo){status.textContent='اطلاعات سفارش یا عکس کامل نیست.';return;}
-if(design==='ours'&&!description){status.textContent='توضیحات طرح را وارد کنید.';return;}
-if(!['image/jpeg','image/png','image/webp'].includes(photo.type)||photo.size>5*1024*1024){
-status.textContent='فرمت یا حجم عکس مجاز نیست.';return;
+if(!name||!contact){
+status.textContent='نام و راه ارتباطی را وارد کنید.';
+return;
 }
-if(!activeOrderId)activeOrderId=(crypto.randomUUID?crypto.randomUUID():('order-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
+if(!design||!notebook||!cover){
+status.textContent='اطلاعات سفارش کامل نیست.';
+return;
+}
+if(design==='ours'&&!description){
+status.textContent='توضیحات طرح را وارد کنید.';
+return;
+}
+
+if(!activeOrderId){
+activeOrderId=crypto.randomUUID?crypto.randomUUID():('order-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+}
+
 const dc=design==='own'?20000:50000;
 const nc={own:0,'50':200000,'80':250000,'100':300000};
 const cc={glossy:150000,pressed:250000};
-const form=new FormData();
-form.append('order_id',activeOrderId);
-form.append('customer_name',name);
-form.append('customer_contact',contact);
-form.append('design',design);
-form.append('description',description);
-form.append('notebook',notebook);
-form.append('cover',cover);
-form.append('total',String(dc+nc[notebook]+cc[cover]));
-form.append('website','');
-form.append('cover_image',photo,photo.name);
+
+const payload={
+order_id:activeOrderId,
+customer_name:name,
+customer_contact:contact,
+design,
+description,
+notebook,
+cover,
+total:dc+nc[notebook]+cc[cover],
+website:''
+};
 
 button.disabled=true;
-button.textContent='در حال ارسال سفارش و عکس...';
+button.textContent='در حال ارسال سفارش...';
 status.className='hint';
-status.textContent='در حال ارسال عکس و مشخصات؛ لطفاً صفحه را نبندید.';
+status.textContent='در حال ارسال مشخصات سفارش؛ لطفاً صفحه را نبندید.';
+
 try{
-const response=await fetch(ORDER_API,{method:'POST',body:form});
+const response=await fetch(ORDER_API,{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(payload)
+});
 const result=await response.json().catch(()=>({}));
-if(!response.ok||!result.ok)throw Error(result.error||'ارسال سفارش ناموفق بود.');
+
+if(!response.ok||!result.ok){
+throw Error(result.error||'ارسال سفارش ناموفق بود.');
+}
+
 status.className='success';
-status.textContent='سفارش و عکس با موفقیت ارسال شدند. کد سفارش: '+result.order_id+' — منتظر بررسی مدیر بمانید. این مرحله پرداخت یا تأیید چاپ نیست.';
+status.textContent='سفارش با موفقیت ارسال شد. کد سفارش: '+result.order_id+' — منتظر بررسی مدیر بمانید. این مرحله پرداخت یا تأیید چاپ نیست.';
 button.textContent='سفارش ارسال شد';
 activeOrderId=null;
+
 }catch(error){
 status.className='error';
 status.textContent=(error.message||'ارتباط با سرور برقرار نشد.')+' برای تلاش دوباره، همان کد سفارش حفظ شده است.';
